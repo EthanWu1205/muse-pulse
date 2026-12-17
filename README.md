@@ -252,8 +252,30 @@ My contribution was the product work — the user research on Threads,
 the spec (including the data-integrity rules), three rounds of design
 direction and rejection, and the final calls on layout, icon, and
 copy. The original version lives as a Muse Space with a home-screen
-widget and daily refresh; this repo is the standalone, runnable
-recreation of that design so anyone can open, read, and fork it.
+widget; this repo is the standalone, runnable recreation of that
+design so anyone can open, read, and fork it.
+
+## Self-updating (the Muse Space version)
+
+The live Space doesn't run on demo data anymore. Two scheduled jobs
+keep it current without me touching it:
+
+1. **Daily allowance refresh** — checks the real remaining weekly
+   percentage and saves a timestamped snapshot.
+2. **Daily activity sync** — the agent reads my actual Muse chats
+   and writes real activity metadata into the app: chat titles,
+   timestamps, message counts, and auto-categories. Message text is
+   never stored; deduplication uses stable chat/message IDs, so
+   re-syncing is idempotent. The sync is silent on success and only
+   reports failures.
+
+The first sync (2026-12-17) imported 6 real conversations / 476
+messages and then deleted the demo dataset, so every chart, peak
+hour, and category ranking in the live version is computed from real
+usage. This standalone repo keeps clearly labeled demo data (modeled
+on my real topics) because it has no connection to my account — by
+design, for privacy. Import your own export in the Data tab to see
+your patterns instead.
 
 I think that's the right way to show AI-era product work: the human
 owns the problem, the research, and the taste; the AI accelerates the
