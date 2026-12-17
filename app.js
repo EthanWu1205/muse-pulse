@@ -95,23 +95,27 @@ function seededRandom(seed) {
   };
 }
 
+/* Demo titles mirror the owner's real topics (stocks, Berkeley,
+   CubeSat, photography) so the placeholder data feels representative.
+   Titles are illustrative; counts and timing are invented and every
+   surface labels this data "Demo". */
 const DEMO_TITLES = [
+  ["Morning stock report — watchlist RSI check", "Research"],
+  ["Capital IQ: insider activity on my names", "Research"],
+  ["Earnings recap — revenue vs. expectations", "Research"],
+  ["Berkeley physics problem set walkthrough", "Learning & Education"],
   ["Explain quantum entanglement simply", "Learning & Education"],
-  ["Physics problem set walkthrough", "Learning & Education"],
-  ["Summarize this research paper", "Research"],
-  ["Compare battery chemistries", "Research"],
-  ["Debug my Python sensor script", "Programming & Development"],
-  ["Refactor this React component", "Programming & Development"],
+  ["SCET entrepreneurship class notes", "Business & Entrepreneurship"],
   ["Pitch deck feedback", "Business & Entrepreneurship"],
-  ["Market sizing for a campus startup", "Business & Entrepreneurship"],
-  ["Draft a professor email", "Writing & Communication"],
+  ["Trivector CubeSat — IMU camera trigger code", "Programming & Development"],
+  ["Debug my Raspberry Pi sensor script", "Programming & Development"],
+  ["Muse Pulse design iteration", "Programming & Development"],
+  ["Draft a LinkedIn outreach message", "Writing & Communication"],
   ["Polish my LinkedIn summary", "Writing & Communication"],
+  ["Handshake job search — summer internships", "Productivity"],
   ["Plan my week around classes", "Productivity"],
-  ["Turn notes into a checklist", "Productivity"],
-  ["Weekend hike ideas near Berkeley", "Personal"],
-  ["Gift ideas for a friend", "Personal"],
-  ["What should I cook tonight?", "Personal"],
-  ["Translate this paragraph", "Other"],
+  ["Instagram photography — night scenes", "Personal"],
+  ["Tennis and badminton training plan", "Personal"],
 ];
 
 function demoConversations() {
