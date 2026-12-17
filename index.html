@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse Pulse — one number for your Muse usage</title>
+  <meta name="description" content="A glanceable personal AI usage tracker. One big number up front; everything else behind a tap." />
+  <!-- Inline SVG favicon: a single thin pulse line. No image assets needed. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolyline points='5,55 32,55 42,25 55,78 65,55 95,55' fill='none' stroke='%236d5df6' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!--
+    Muse Pulse — standalone recreation of Ethan Wu's Muse Space.
+    Design rule #1: the first view is ONE number. Everything else lives
+    behind the Details button. No blocks, no cards, no dashboard.
+  -->
+  <main id="app">
+    <!-- ============ FRONT PAGE ============ -->
+    <section id="front" aria-label="Usage summary">
+      <p class="eyebrow">Muse Pulse</p>
+      <div class="hero">
+        <span id="hero-number">98%</span>
+        <span class="hero-label">of your week is left</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Weekly allowance remaining"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="98" id="hero-bar-wrap">
+        <div class="bar-fill" id="hero-bar"></div>
+      </div>
+      <p class="front-line" id="front-reset">Resets —</p>
+      <p class="front-line" id="front-extra">Extra tokens untouched</p>
+      <p class="front-note" id="front-note"></p>
+      <button class="details-btn" id="open-details" type="button">Details</button>
+    </section>
+
+    <!-- ============ DETAILS ============ -->
+    <section id="details" hidden aria-label="Usage details">
+      <header class="details-head">
+        <button class="back-btn" id="close-details" type="button">&larr; Back</button>
+        <nav class="tabs" role="tablist" aria-label="Detail sections">
+          <button role="tab" data-tab="overview" class="tab is-active" type="button">Overview</button>
+          <button role="tab" data-tab="analytics" class="tab" type="button">Analytics</button>
+          <button role="tab" data-tab="activity" class="tab" type="button">Activity</button>
+          <button role="tab" data-tab="insights" class="tab" type="button">Insights</button>
+          <button role="tab" data-tab="data" class="tab" type="button">Data</button>
+        </nav>
+      </header>
+
+      <div id="panel-overview" class="panel"></div>
+      <div id="panel-analytics" class="panel" hidden></div>
+      <div id="panel-activity" class="panel" hidden></div>
+      <div id="panel-insights" class="panel" hidden></div>
+      <div id="panel-data" class="panel" hidden></div>
+
+      <footer class="details-foot">
+        <p id="data-source-note"></p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+/* Muse Pulse — styles
+   ------------------------------------------------------------------
+   Design language, learned from major-company product pages
+   (Apple Health, Notion, Airbnb): whitespace and typography provide
+   the structure. No cards, no boxed tiles, no dashboard chrome.
+   Hairline dividers and sentence headlines do the organizing. */
+
+:root {
+  --ink: #14141a;
+  --muted: #6e6e7a;
+  --faint: #a7a7b3;
+  --hairline: #e8e8ee;
+  --accent: #6d5df6;
+  --accent-soft: #cfc8fb;
+  --bg: #ffffff;
+  --radius: 999px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; cursor: pointer; }
+
+/* ---------- Front page: one number ---------- */
+
+#front {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+#hero-number {
+  font-size: clamp(120px, 34vw, 220px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-label {
+  margin-top: 10px;
+  font-size: clamp(17px, 4.5vw, 22px);
+  color: var(--muted);
+}
+
+.bar {
+  width: min(420px, 78vw);
+  height: 5px;
+  margin: 36px 0 26px;
+  border-radius: var(--radius);
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: var(--radius);
+  background: var(--accent);
+  transition: width 600ms ease;
+}
+
+.front-line {
+  margin: 3px 0;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.front-note {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--faint);
+  min-height: 1em;
+}
+
+.details-btn {
+  margin-top: 40px;
+  padding: 13px 42px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.details-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Details: one reading column ---------- */
+
+#details {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 24px 72px;
+}
+
+.details-head { padding-top: 8px; }
+
+.back-btn {
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.tabs {
+  display: flex;
+  gap: 22px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--hairline);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  font-size: 15px;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab.is-active { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+
+.panel { padding-top: 34px; }
+
+/* Sentence headlines state the finding, not the widget name. */
+.headline {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 6vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.subhead {
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.section-title {
+  margin: 44px 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section-note {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Hairline rows instead of KPI tiles. */
+.rows { margin: 0; padding: 0; list-style: none; }
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.row:first-child { border-top: 1px solid var(--hairline); }
+
+.row-label { font-size: 15px; color: var(--muted); }
+.row-value {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.row-value small { display: block; font-size: 12.5px; font-weight: 400; color: var(--faint); }
+
+/* Borderless chart: bars and direct labels only, no axes or gridlines. */
+.chart { width: 100%; height: auto; display: block; margin: 8px 0 4px; }
+.chart .bar-rect { fill: var(--accent-soft); }
+.chart .bar-rect.is-peak { fill: var(--accent); }
+.chart text { font-size: 11px; fill: var(--faint); font-family: inherit; }
+.chart .value-label { fill: var(--muted); font-weight: 600; }
+
+/* Category ranking, Screen-Time style: name, thin meter, share. */
+.rank-row { padding: 13px 0; border-bottom: 1px solid var(--hairline); }
+.rank-row:first-child { border-top: 1px solid var(--hairline); }
+.rank-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 15px;
+}
+.rank-top .rank-share { font-weight: 600; font-variant-numeric: tabular-nums; }
+.rank-meter {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: var(--radius);
+  background: var(--hairline);
+  overflow: hidden;
+}
+.rank-meter > div { height: 100%; background: var(--accent); border-radius: var(--radius); }
+
+/* Activity search + list */
+.search {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+  outline: none;
+}
+.search:focus { border-color: var(--accent); }
+
+.activity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.activity-main { min-width: 0; }
+.activity-title {
+  font-size: 15px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.activity-meta { margin-top: 2px; font-size: 13px; color: var(--faint); }
+
+.category-select {
+  flex: none;
+  max-width: 150px;
+  padding: 6px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  font-size: 11.5px;
+  color: var(--muted);
+  vertical-align: 1px;
+}
+
+/* Insights: editorial rows, headline + one supporting sentence. */
+.insight { padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+.insight:first-child { border-top: 1px solid var(--hairline); }
+.insight h3 { margin: 0 0 4px; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+.insight p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+
+/* Data tab forms — plain rows, no boxed panels. */
+.field { padding: 14px 0; border-bottom: 1px solid var(--hairline); }
+.field:first-of-type { border-top: 1px solid var(--hairline); }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.field .hint { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--faint); }
+.field input[type="number"],
+.field input[type="text"],
+.field input[type="datetime-local"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+  outline: none;
+}
+.field input:focus { border-color: var(--accent); }
+
+.btn {
+  padding: 11px 26px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+.btn.secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--hairline); }
+.btn.danger { background: var(--bg); color: #c62f3b; border: 1px solid var(--hairline); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+.status { margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.status:empty { display: none; }
+
+.details-foot {
+  margin-top: 56px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+.empty {
+  padding: 28px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill { transition: none; }
+}
